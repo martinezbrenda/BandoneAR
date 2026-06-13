@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Franco Ariel",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico",
+      "top": -3.15,
+      "left": 3.6,
+      "attrs": { "env": "micropython-20260406-v1.28.0" }
+    },
+    { "type": "wokwi-ky-040", "id": "encoder1", "top": -123.1, "left": -221.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": -2.2,
+      "left": -182.4,
+      "attrs": { "color": "red", "xray": "1", "bounce": "1", "key": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 36.2,
+      "left": -182.4,
+      "attrs": { "color": "green", "xray": "1", "key": "2" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn3",
+      "top": 103.4,
+      "left": -182.4,
+      "attrs": { "color": "blue", "xray": "1", "key": "3" }
+    }
+  ],
+  "connections": [
+    [ "encoder1:GND", "pico:GND.1", "black", [ "h0" ] ],
+    [ "encoder1:CLK", "pico:GP2", "green", [ "h0" ] ],
+    [ "encoder1:DT", "pico:GP3", "green", [ "h0" ] ],
+    [ "pico:GP6", "btn1:1.l", "orange", [ "h0" ] ],
+    [ "pico:GP6", "btn2:1.l", "orange", [ "h0" ] ],
+    [ "pico:GP6", "btn3:1.l", "orange", [ "h0" ] ],
+    [ "btn1:2.l", "pico:GP11", "purple", [ "h0" ] ],
+    [ "btn2:2.l", "pico:GP12", "purple", [ "h0" ] ],
+    [ "btn3:2.l", "pico:GP13", "purple", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
